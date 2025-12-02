@@ -119,7 +119,7 @@ int compare_rsa_ecc(int bitsRSA, int bitsECC, int secLevel) {
 
     /* CSV OUTPUT */
     char filename[64];
-    sprintf(filename, "benchmark_security_%dbits.csv", secLevel);
+    sprintf(filename, "RSAvsECC_%dbits.csv", secLevel);
     FILE *fp = fopen(filename, "w");
 
     fprintf(fp, "Operacion,RSA (s),ECC (s)\n");
@@ -129,7 +129,12 @@ int compare_rsa_ecc(int bitsRSA, int bitsECC, int secLevel) {
 
     fclose(fp);
 
-    printf("CSV generado: %s\n", filename);
+    printf("\nOperacion     RSA (s)      ECC (s)\n");
+    printf("Keygen       ,%.6f,  %.6f\n", rsa_keygen, ecc_keygen);
+    printf("Firma        ,%.6f,  %.6f\n", rsa_sign, ecc_sign);
+    printf("Verificacion ,%.6f,  %.6f\n", rsa_verify, ecc_verify);
+
+    printf("\n -> CSV generado: %s\n", filename);
     return 0;
 }
 
