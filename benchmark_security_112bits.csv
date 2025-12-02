@@ -1,0 +1,4 @@
+Operacion,RSA (s),ECC (s)
+Keygen,0.145789,0.000247
+Firma (1000 ops),0.178704,0.221855
+Verificacion (1000 ops),0.014343,0.197658
