@@ -128,8 +128,8 @@ int compare_rsa_ecc(int bitsRSA, int bitsECC, int secLevel) {
     fprintf(fp, "Verificacion (%d ops),%.6f,%.6f\n", ITER, rsa_verify, ecc_verify);
 
     fclose(fp);
-
-    printf("\nOperacion     RSA (s)      ECC (s)\n");
+    printf("security bits = %d\n",secLevel);
+    printf("Operacion     RSA (s)      ECC (s)\n");
     printf("Keygen       ,%.6f,  %.6f\n", rsa_keygen, ecc_keygen);
     printf("Firma        ,%.6f,  %.6f\n", rsa_sign, ecc_sign);
     printf("Verificacion ,%.6f,  %.6f\n", rsa_verify, ecc_verify);
@@ -138,7 +138,34 @@ int compare_rsa_ecc(int bitsRSA, int bitsECC, int secLevel) {
     return 0;
 }
 
-int main() {
-    for(int i = 0; i < TESTS; i++)
-        compare_rsa_ecc(RSA_bits_test[i], ECC_bits_test[i], security[i]);
+int main(int argc, char *argv[]){
+    // Si no hay argumentos -> ejecutar solo el nivel mas bajo (80 bits)
+    if(argc == 1){
+        printf("Sin argumentos -> ejecutando solo nivel %d bits\n\n", security[0]);
+        compare_rsa_ecc(RSA_bits_test[0], ECC_bits_test[0], security[0]);
+        return 0;
+    }
+
+    // Si hay argumentos -> ejecutarlos en orden
+    printf("Ejecutando niveles solicitados:\n\n");
+
+    for(int a = 1; a < argc; a++){
+        int target = atoi(argv[a]);
+        int found = 0;
+
+        for(int i = 0; i < TESTS; i++){
+            if(security[i] == target){
+                compare_rsa_ecc(RSA_bits_test[i], ECC_bits_test[i],target);
+                found = 1;
+                break;
+            }
+        }
+
+        if(!found){
+            printf("Warn: nivel %d bits no existe en la tabla de seguridad.\nNiveles = { 80, 112, 128, 192, 256 }\n", target);
+        }
+    }
+
+    return 0;
 }
+
